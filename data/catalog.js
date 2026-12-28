@@ -5155,7 +5155,7 @@ window.GFIVE_PRODUCTS = [
         "price":  55,
         "tag":  "MONITORES",
         "description":  "",
-        "image":  "",
+        "image":  "https://spidertec.net/wp-content/uploads/2025/12/21.5-K-1024x1024.jpg",
         "featured":  false
     },
     {
@@ -5408,7 +5408,7 @@ window.GFIVE_PRODUCTS = [
         "price":  25,
         "tag":  "REDES",
         "description":  "",
-        "image":  "",
+        "image":  "https://www.cudy.com/cdn/shop/files/WE3000-A_b14c1040-1544-4932-9e06-5b5d671cf264.png?v=1715128638&width=1946",
         "featured":  false
     },
     {
