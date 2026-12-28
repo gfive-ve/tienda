@@ -64,17 +64,21 @@
     if (photo) {
       return `<img src="${escapeHtml(photo)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">`;
     }
-    const icon = product.category === 'Laptops' || product.category === 'Computadoras'
+    const icon = product.category === 'Laptops'
       ? '<rect x="29" y="30" width="102" height="66" rx="8"/><path d="M18 108h124l-12 12H31z"/><path d="M65 104h30"/>'
-      : product.category === 'Monitores'
-        ? '<rect x="31" y="28" width="98" height="67" rx="7"/><path d="M80 97v18m-22 7h44"/>'
-        : product.category === 'Mouses'
-          ? '<path d="M80 24v48m-27 0V55a27 27 0 0 1 54 0v40a27 27 0 0 1-54 0z"/>'
-          : product.category === 'Procesadores'
-            ? '<rect x="48" y="48" width="64" height="64" rx="7"/><rect x="62" y="62" width="36" height="36" rx="3"/><path d="M58 30v18m22-18v18m22-18v18M58 112v18m22-18v18m22-18v18M30 58h18m-18 22h18m-18 22h18m64-44h18m-18 22h18m-18 22h18"/>'
-        : product.category === 'Accesorios'
-          ? '<circle cx="80" cy="75" r="42"/><path d="M65 83c0-14 7-22 15-22s15 8 15 22v22H65z"/><path d="M59 71H45v31h20m30-31h20v31H95"/>'
-          : '<rect x="38" y="29" width="84" height="91" rx="10"/><path d="M56 52h48m-48 16h38m-38 16h29"/>'
+      : product.category === 'Computadoras'
+        ? '<rect x="25" y="36" width="84" height="59" rx="6"/><path d="M67 96v14m-20 6h40"/><rect x="117" y="37" width="21" height="82" rx="4"/>'
+        : product.category === 'Monitores'
+          ? '<rect x="31" y="28" width="98" height="67" rx="7"/><path d="M80 97v18m-22 7h44"/>'
+          : product.category === 'Mouses'
+            ? '<path d="M80 24v48m-27 0V55a27 27 0 0 1 54 0v40a27 27 0 0 1-54 0z"/>'
+            : product.category === 'Procesadores' || product.category === 'Componentes'
+              ? '<rect x="48" y="48" width="64" height="64" rx="7"/><rect x="62" y="62" width="36" height="36" rx="3"/><path d="M58 30v18m22-18v18m22-18v18M58 112v18m22-18v18m22-18v18M30 58h18m-18 22h18m-18 22h18m64-44h18m-18 22h18m-18 22h18"/>'
+              : product.category === 'Almacenamiento'
+                ? '<rect x="43" y="30" width="74" height="90" rx="9"/><circle cx="80" cy="77" r="19"/><path d="M69 107h22"/>'
+                : product.category === 'Accesorios'
+                  ? '<circle cx="80" cy="75" r="42"/><path d="M65 83c0-14 7-22 15-22s15 8 15 22v22H65z"/><path d="M59 71H45v31h20m30-31h20v31H95"/>'
+                  : '<rect x="38" y="29" width="84" height="91" rx="10"/><path d="M56 52h48m-48 16h38m-38 16h29"/>'
     ;
     return `<div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 160 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span>G-FIVE</span></div>`;
   }
@@ -90,14 +94,12 @@
       phone: 'assets/products/phone.jpg',
       tablet: 'assets/products/tablet.jpg',
       network: 'assets/products/network.jpg',
-      storage: 'assets/products/storage.jpg',
-      camera: 'assets/products/camera.jpg',
       securityCamera: 'assets/products/security-camera.jpg',
       dvr: 'assets/products/security-dvr.svg',
       cable: 'assets/products/cable.svg'
     };
     const name = String(product.name || '').toLocaleLowerCase('es');
-    if (name.includes('mouse') || name.includes('ratón') || name.includes('raton')) return photos.mouse;
+    if (product.category === 'Mouses' || ((name.includes('mouse') || name.includes('ratón') || name.includes('raton')) && !name.includes('mousepad'))) return photos.mouse;
     if (name.includes('teclado')) return photos.keyboard;
     if (name.includes('dvr') || name.includes('nvr') || name.includes('grabador')) return photos.dvr;
     if (name.includes('cable') || name.includes('utp') || name.includes('cat5') || name.includes('cat6')) return photos.cable;
@@ -111,11 +113,7 @@
     if (product.category === 'Móviles') return photos.phone;
     if (product.category === 'Monitores') return photos.monitor;
     if (product.category === 'Procesadores') return photos.processor;
-    if (product.category === 'Almacenamiento') return photos.storage;
     if (product.category === 'Redes') return photos.network;
-    if (product.category === 'Cámaras') return photos.securityCamera;
-    if (product.category === 'DVRs') return photos.dvr;
-    if (product.category === 'Cables') return photos.cable;
     return '';
   }
 
