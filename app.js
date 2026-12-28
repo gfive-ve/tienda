@@ -14,6 +14,9 @@
   const productGrid = $('#productGrid');
   const quoteDrawer = $('#quoteDrawer');
   const backdrop = $('#quoteBackdrop');
+  const productDialog = $('#productDialog');
+  const productDialogImage = $('#productDialogImage');
+  let productDialogOpener = null;
   let toastTimer;
   let searchTimer;
 
@@ -59,10 +62,13 @@
     return visible;
   }
 
-  function imageMarkup(product) {
+  function imageMarkup(product, interactive = false) {
     const photo = product.image || productPhoto(product);
     if (photo) {
-      return `<img src="${escapeHtml(photo)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">`;
+      const image = `<img src="${escapeHtml(photo)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">`;
+      return interactive
+        ? `<button class="product-image-trigger" type="button" data-view-product="${escapeHtml(product.id)}" aria-label="Ver imagen y detalles de ${escapeHtml(product.name)}">${image}<span class="image-open-hint" aria-hidden="true">Ver foto ↗</span></button>`
+        : image;
     }
     const icon = product.category === 'Laptops'
       ? '<rect x="29" y="30" width="102" height="66" rx="8"/><path d="M18 108h124l-12 12H31z"/><path d="M65 104h30"/>'
@@ -80,7 +86,10 @@
                   ? '<circle cx="80" cy="75" r="42"/><path d="M65 83c0-14 7-22 15-22s15 8 15 22v22H65z"/><path d="M59 71H45v31h20m30-31h20v31H95"/>'
                   : '<rect x="38" y="29" width="84" height="91" rx="10"/><path d="M56 52h48m-48 16h38m-38 16h29"/>'
     ;
-    return `<div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 160 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span>G-FIVE</span></div>`;
+    const placeholder = `<span class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 160 150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span>G-FIVE</span></span>`;
+    return interactive
+      ? `<button class="product-image-trigger" type="button" data-view-product="${escapeHtml(product.id)}" aria-label="Ver detalles de ${escapeHtml(product.name)}">${placeholder}<span class="image-open-hint" aria-hidden="true">Ver detalles ↗</span></button>`
+      : placeholder;
   }
 
   function productPhoto(product) {
@@ -137,13 +146,40 @@
     productGrid.innerHTML = visible.map((product, index) => {
       const inQuote = state.quote.find((line) => line.id === product.id)?.quantity || 0;
       return `<article class="product-card" data-product-card="${escapeHtml(product.id)}" style="--card-index:${Math.min(index, 10)}">
-        <div class="product-visual">${imageMarkup(product)}<span class="product-tag">${escapeHtml(product.tag || product.category)}</span><span class="in-quote"${inQuote ? '' : ' hidden'}>${inQuote} en tu lista</span></div>
+        <div class="product-visual">${imageMarkup(product, true)}<span class="product-tag">${escapeHtml(product.tag || product.category)}</span><span class="in-quote"${inQuote ? '' : ' hidden'}>${inQuote} en tu lista</span></div>
         <div class="product-info"><div class="product-meta"><span>CÓDIGO: ${escapeHtml(product.id)}</span><span>${escapeHtml(product.category || '')}</span></div>
           <h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || '')}</p>
           <div class="product-buy"><strong>${formatPrice(product.price)}</strong><button class="add-button" type="button" data-add="${escapeHtml(product.id)}" aria-label="Agregar ${escapeHtml(product.name)} a la cotización">${inQuote ? '＋ Añadir otro' : '＋ Agregar'}</button></div>
         </div>
       </article>`;
     }).join('');
+  }
+
+  function openProductDialog(id, opener) {
+    const product = products.find((item) => item.id === id);
+    if (!product) return;
+    const hasImage = Boolean(product.image || productPhoto(product));
+    productDialogOpener = opener;
+    productDialogImage.innerHTML = imageMarkup(product);
+    productDialogImage.classList.remove('is-zoomed');
+    productDialogImage.classList.toggle('is-zoomable', hasImage);
+    productDialogImage.dataset.zoomable = String(hasImage);
+    productDialogImage.setAttribute('aria-label', hasImage
+      ? `Ampliar foto de ${product.name}`
+      : `Imagen ilustrativa de ${product.name}`);
+    productDialogImage.setAttribute('aria-disabled', String(!hasImage));
+    productDialogImage.tabIndex = hasImage ? 0 : -1;
+    $('#productDialogCode').textContent = `CÓDIGO: ${product.id}`;
+    $('#productDialogCategory').textContent = product.category || '';
+    $('#productDialogTitle').textContent = product.name;
+    $('#productDialogDescription').textContent = product.description || 'No hay una descripción disponible para este producto.';
+    $('#productDialogPrice').textContent = formatPrice(product.price);
+    const addButton = $('#productDialogAdd');
+    const quantity = state.quote.find((line) => line.id === product.id)?.quantity || 0;
+    addButton.dataset.add = product.id;
+    addButton.textContent = quantity ? '＋ Añadir otro a mi cotización' : '＋ Agregar a mi cotización';
+    productDialog.showModal();
+    $('#closeProductDialog').focus();
   }
 
   function updateProductQuoteState(id) {
@@ -361,9 +397,34 @@
     renderProducts();
   });
   productGrid.addEventListener('click', (event) => {
+    const viewButton = event.target.closest('[data-view-product]');
+    if (viewButton) {
+      openProductDialog(viewButton.dataset.viewProduct, viewButton);
+      return;
+    }
     const button = event.target.closest('[data-add]');
     if (button) addProduct(button.dataset.add);
   });
+  productDialogImage.addEventListener('click', () => {
+    if (productDialogImage.dataset.zoomable !== 'true') return;
+    const isZoomed = productDialogImage.classList.toggle('is-zoomed');
+    productDialogImage.setAttribute('aria-label', isZoomed ? 'Reducir imagen' : 'Ampliar imagen');
+  });
+  productDialogImage.addEventListener('keydown', (event) => {
+    if (productDialogImage.dataset.zoomable !== 'true' || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    productDialogImage.click();
+  });
+  $('#closeProductDialog').addEventListener('click', () => productDialog.close());
+  productDialog.addEventListener('click', (event) => {
+    if (event.target === productDialog) productDialog.close();
+  });
+  productDialog.addEventListener('close', () => {
+    productDialogImage.classList.remove('is-zoomed');
+    if (productDialogOpener?.isConnected) productDialogOpener.focus();
+    productDialogOpener = null;
+  });
+  $('#productDialogAdd').addEventListener('click', (event) => addProduct(event.currentTarget.dataset.add));
   $('#quoteItems').addEventListener('click', (event) => {
     const quantityButton = event.target.closest('[data-quantity]');
     if (quantityButton) changeQuantity(quantityButton.dataset.quantity, Number(quantityButton.dataset.delta));
@@ -427,6 +488,7 @@
   $('#sendQuote').addEventListener('click', () => sendToWhatsApp());
   $('#helpWhatsapp').addEventListener('click', () => sendToWhatsApp(true));
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && productDialog.open) productDialog.close();
     if (event.key === 'Escape' && quoteDrawer.classList.contains('open')) closeQuote();
     if (event.key === 'Escape' && header.classList.contains('search-open')) {
       header.classList.remove('search-open');

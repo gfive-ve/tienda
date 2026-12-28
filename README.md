@@ -4,7 +4,7 @@ Sitio estático, rápido y adaptable a móvil para que clientes vean productos, 
 
 ## Estado del catálogo
 
-El catálogo inicial contiene productos y precios de una exportación de Profit revisada para publicación. Las categorías se asignaron según las descripciones para facilitar la búsqueda y pueden ajustarse; no se añadieron especificaciones de producto. Los precios se muestran en USD como referencia; el equipo de ventas confirma precio final y disponibilidad por WhatsApp. La web no publica cantidades ni consulta existencias en vivo. Las fotos de producto actuales son ilustrativas y se reemplazarán progresivamente por fotos autorizadas de cada SKU.
+El catálogo inicial contiene productos y precios de una exportación de Profit revisada para publicación. Las categorías se asignaron según las descripciones para facilitar la búsqueda y pueden ajustarse; no se añadieron especificaciones de producto. Los precios se muestran en USD como referencia; el equipo de ventas confirma precio final y disponibilidad por WhatsApp. La web no publica cantidades ni consulta existencias en vivo. Algunas fotos son ilustrativas; las fotos oficiales verificadas se agregan progresivamente por SKU.
 
 ## Abrir en la PC
 
@@ -28,10 +28,11 @@ npm run build
 ### Recorrido corto para revisar el catálogo
 
 1. Abre el catálogo, prueba los filtros de categoría y busca un código o nombre.
-2. Agrega dos productos y pulsa **Mi cotización**.
-3. Cambia cantidades y escribe una nota de ejemplo.
-4. Revisa el mensaje preparado para WhatsApp.
-5. Recuerda que no hay stock en vivo y que Ventas confirma disponibilidad y precio final.
+2. Haz clic en la foto de un producto para abrir sus detalles; vuelve a hacer clic en la foto para ampliarla. La descripción larga se puede desplazar dentro de su panel.
+3. Agrega dos productos y pulsa **Mi cotización**.
+4. Cambia cantidades y escribe una nota de ejemplo.
+5. Revisa el mensaje preparado para WhatsApp.
+6. Recuerda que no hay stock en vivo y que Ventas confirma disponibilidad y precio final.
 
 ## Configurar para la tienda
 

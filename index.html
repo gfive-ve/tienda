@@ -96,6 +96,21 @@
         <small>La cotización final y disponibilidad serán confirmadas por el equipo de ventas.</small>
       </div>
     </aside>
+    <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+      <div class="product-dialog-panel">
+        <div class="product-dialog-media">
+          <div class="product-dialog-image" id="productDialogImage" role="button" tabindex="0" aria-disabled="true" aria-label="Imagen del producto"></div>
+          <span class="product-dialog-zoom-hint">Haz clic en la foto para ampliarla</span>
+        </div>
+        <section class="product-dialog-content">
+          <button class="product-dialog-close" id="closeProductDialog" type="button" aria-label="Cerrar detalles">×</button>
+          <div class="product-dialog-meta"><span id="productDialogCode"></span><span id="productDialogCategory"></span></div>
+          <h2 id="productDialogTitle"></h2>
+          <div class="product-dialog-description" id="productDialogDescription" tabindex="0" aria-label="Descripción del producto"></div>
+          <div class="product-dialog-buy"><strong id="productDialogPrice"></strong><button class="add-button" id="productDialogAdd" type="button"></button></div>
+        </section>
+      </div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
