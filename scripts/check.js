@@ -10,9 +10,13 @@ const products = context.window.GFIVE_PRODUCTS;
 if (!Array.isArray(products) || products.length === 0) throw new Error('El catálogo está vacío o no tiene el formato esperado.');
 
 const ids = new Set();
+const privateFields = new Set(['stock', 'stockactual', 'warehouse', 'almacen', 'deposito', 'inventario', 'existencia']);
 for (const [index, product] of products.entries()) {
   const line = index + 1;
   if (!product.id || !product.name || !product.category) throw new Error(`Falta código, nombre o categoría en el producto ${line}.`);
+  if (Object.keys(product).some((key) => privateFields.has(key.toLowerCase().replace(/[^a-z]/g, '')))) {
+    throw new Error(`El producto ${product.id} incluye un campo interno de inventario.`);
+  }
   if (ids.has(product.id)) throw new Error(`Código duplicado: ${product.id}`);
   ids.add(product.id);
   if (!Number.isFinite(Number(product.price)) || Number(product.price) <= 0) throw new Error(`Precio inválido para ${product.id}.`);

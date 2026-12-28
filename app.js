@@ -3,7 +3,7 @@
   const products = Array.isArray(window.GFIVE_PRODUCTS) ? window.GFIVE_PRODUCTS : [];
   const productSearchText = new Map(products.map((product) => [
     product.id,
-    [product.name, product.brand, product.category, product.description]
+    [product.id, product.name, product.brand, product.category, product.description]
       .map((value) => String(value ?? ''))
       .join(' ')
       .toLocaleLowerCase('es')
@@ -97,7 +97,7 @@
       cable: 'assets/products/cable.svg'
     };
     const name = String(product.name || '').toLocaleLowerCase('es');
-    if (name.includes('mouse')) return photos.mouse;
+    if (name.includes('mouse') || name.includes('ratón') || name.includes('raton')) return photos.mouse;
     if (name.includes('teclado')) return photos.keyboard;
     if (name.includes('dvr') || name.includes('nvr') || name.includes('grabador')) return photos.dvr;
     if (name.includes('cable') || name.includes('utp') || name.includes('cat5') || name.includes('cat6')) return photos.cable;
@@ -105,8 +105,8 @@
     if (product.category === 'Cámaras') return photos.securityCamera;
     if (product.category === 'DVRs') return photos.dvr;
     if (product.category === 'Cables') return photos.cable;
-    if (name.includes('audífono') || name.includes('auricular')) return photos.headphones;
-    if (product.category === 'Laptops' || product.category === 'Computadoras') return photos.laptop;
+    if (name.includes('audífono') || name.includes('audifono') || name.includes('auricular')) return photos.headphones;
+    if (product.category === 'Laptops') return photos.laptop;
     if (product.category === 'Tablets') return photos.tablet;
     if (product.category === 'Móviles') return photos.phone;
     if (product.category === 'Monitores') return photos.monitor;
@@ -116,8 +116,7 @@
     if (product.category === 'Cámaras') return photos.securityCamera;
     if (product.category === 'DVRs') return photos.dvr;
     if (product.category === 'Cables') return photos.cable;
-    if (product.category === 'Accesorios') return photos.keyboard;
-    return photos.camera;
+    return '';
   }
 
   function renderCategories() {
@@ -141,7 +140,7 @@
       const inQuote = state.quote.find((line) => line.id === product.id)?.quantity || 0;
       return `<article class="product-card" data-product-card="${escapeHtml(product.id)}" style="--card-index:${Math.min(index, 10)}">
         <div class="product-visual">${imageMarkup(product)}<span class="product-tag">${escapeHtml(product.tag || product.category)}</span><span class="in-quote"${inQuote ? '' : ' hidden'}>${inQuote} en tu lista</span></div>
-        <div class="product-info"><div class="product-meta"><span>${escapeHtml(product.brand || 'G-FIVE')}</span><span>${escapeHtml(product.category || '')}</span></div>
+        <div class="product-info"><div class="product-meta"><span>CÓDIGO: ${escapeHtml(product.id)}</span><span>${escapeHtml(product.category || '')}</span></div>
           <h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description || '')}</p>
           <div class="product-buy"><strong>${formatPrice(product.price)}</strong><button class="add-button" type="button" data-add="${escapeHtml(product.id)}" aria-label="Agregar ${escapeHtml(product.name)} a la cotización">${inQuote ? '＋ Añadir otro' : '＋ Agregar'}</button></div>
         </div>
