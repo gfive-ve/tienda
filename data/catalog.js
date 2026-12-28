@@ -3131,7 +3131,7 @@ window.GFIVE_PRODUCTS = [
         "price":  34,
         "tag":  "REDES",
         "description":  "",
-        "image":  "",
+        "image":  "https://assets.hikvision.com/prd/normal/all/image/m000066957/%E9%BB%91%E8%89%B2%E5%89%8D%E8%A7%86%E5%9B%BE-.png?eo-img.format=webp",
         "featured":  false
     },
     {
@@ -3142,7 +3142,7 @@ window.GFIVE_PRODUCTS = [
         "price":  38,
         "tag":  "REDES",
         "description":  "",
-        "image":  "",
+        "image":  "https://assets.hikvision.com/prd/normal/all/image/m000133681/%E7%BA%BF%E4%B8%8B%E6%AC%BE1.png?eo-img.format=webp",
         "featured":  false
     },
     {
@@ -4396,7 +4396,7 @@ window.GFIVE_PRODUCTS = [
         "price":  8,
         "tag":  "MOUSES",
         "description":  "",
-        "image":  "",
+        "image":  "https://spidertec.net/wp-content/uploads/2026/01/KIT-TECLADO-Y-MOUSE-SPIDERTEC-4.jpg",
         "featured":  false
     },
     {
@@ -5133,7 +5133,7 @@ window.GFIVE_PRODUCTS = [
         "price":  45,
         "tag":  "MONITORES",
         "description":  "",
-        "image":  "",
+        "image":  "https://spidertec.net/wp-content/uploads/2025/12/19.5-K-4-1024x1024.jpg",
         "featured":  false
     },
     {
@@ -5914,7 +5914,7 @@ window.GFIVE_PRODUCTS = [
         "price":  46,
         "tag":  "REDES",
         "description":  "",
-        "image":  "",
+        "image":  "https://www.cudy.com/cdn/shop/files/WR1500-A1.png?v=1762823649&width=533",
         "featured":  false
     },
     {
